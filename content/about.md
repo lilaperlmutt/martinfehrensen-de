@@ -4,7 +4,7 @@ layout: "ueber"
 unlisted: true
 ---
 
-![Beschreibung](/img/mf.jpg)
+![Beschreibung](/img/mf-marco.jpg)
 
 ## Über mich
 
