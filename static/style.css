@@ -956,21 +956,28 @@ a:hover {
 }
 
 /* --- Intro-Header über volle Breite --- */
+/* --- Intro-Header über komplette Fensterbreite --- */
 .intro-header {
-  margin: 2.5rem 0 3.5rem;
-  padding-bottom: 2.5rem;
+  width: 100vw;
+  position: relative;
+  left: 50%;
+  margin-left: -50vw;
+  margin-top: 2.5rem;
+  margin-bottom: 3.5rem;
+  padding: 0 2rem 2.5rem;
   border-bottom: 1px solid rgba(0, 0, 0, 0.08);
-  max-width: 100%;
+  box-sizing: border-box;
 }
 
 .intro-header p {
+  max-width: 1200px; /* Optional: verhindert auf extrem breiten Monitoren endlos lange Zeilen */
+  margin: 0 auto;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   font-size: clamp(1.6rem, 3.2vw, 2.35rem);
   line-height: 1.32;
   font-weight: 300;
   letter-spacing: -0.02em;
   color: #222;
-  margin: 0;
 }
 
 .intro-header strong {
