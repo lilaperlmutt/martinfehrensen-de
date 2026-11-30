@@ -45,6 +45,17 @@
       </div>
     </header>
 
+    {{ if .IsHome }}
+    <section class="intro-header">
+      <p>
+        Hallo, ich bin <a href="/ueber/">Martin</a>! Journalist, Autor und Herausgeber des 
+        <strong>Social Media Watchblogs</strong>. Du kennst vielleicht meinen 
+        <a href="https://socialmediawatchblog.de/">wöchentlichen Newsletter</a> oder meine Arbeit zu 
+        <em>digitaler Öffentlichkeit &amp; KI</em>.
+      </p>
+    </section>
+    {{ end }}
+
     {{ if false }}
       <main>
         {{ block "main" . }}{{ end }}

@@ -955,23 +955,26 @@ a:hover {
   transform: scale(1.03);
 }
 
-/* --- Typografischer Intro-Header --- */
+/* --- Intro-Header über volle Breite --- */
 .intro-header {
-  margin: 1rem 0 3.5rem;
-  max-width: 34rem;
+  margin: 2.5rem 0 3.5rem;
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  max-width: 48rem;
 }
 
 .intro-header p {
-  font-size: clamp(1.5rem, 3vw, 2.15rem);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: clamp(1.6rem, 3.2vw, 2.35rem);
   line-height: 1.32;
   font-weight: 300;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.02em;
   color: #222;
   margin: 0;
 }
 
 .intro-header strong {
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .intro-header em {
@@ -981,12 +984,12 @@ a:hover {
 .intro-header a {
   color: inherit;
   text-decoration: underline;
-  text-decoration-color: #ff1e6e; /* Pink-Ton wie im Beispiel, anpassbar an deine Akzentfarbe */
+  text-decoration-color: #5b4ce6; /* Passt zum Lila-Quadrat deines smwb-Logos */
   text-decoration-thickness: 2.5px;
-  text-underline-offset: 4px;
+  text-underline-offset: 5px;
   transition: background-color 0.15s ease;
 }
 
 .intro-header a:hover {
-  background-color: rgba(255, 30, 110, 0.1);
+  background-color: rgba(91, 76, 230, 0.1);
 }
