@@ -5,8 +5,6 @@
 {{ $pages := $pinned | append $rest }}
 {{ $paginator := .Paginate $pages }}
 
-{{ define "main" }}
-
 <section class="intro-header">
   <p>
     Hallo, ich bin <a href="/ueber/">Martin</a>! Journalist, Autor und Herausgeber des 
@@ -15,8 +13,6 @@
     <em>digitaler Öffentlichkeit &amp; KI</em>.
   </p>
 </section>
-
-{{ $allPages := where .Site.RegularPages.ByDate.Reverse "Params.unlisted" "ne" true }}
 
 <ul class="post-list">
   {{ range $index, $page := $paginator.Pages }}
