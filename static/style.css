@@ -897,28 +897,12 @@ a:hover {
   color: var(--bg);
 }
 
-/* Step 3: Confirmation */
-.booking-success {
-  font-size: 0.95rem;
-  padding: 1rem;
-  background: var(--bg2);
-  border-left: 3px solid var(--accent);
-  border-radius: 3px;
-  color: var(--text);
-}
-
-/* --- Post Galerie --- */
+/* --- Post Galerie (1 groß + Rest klein darunter) --- */
 .post-item .post-gallery {
   display: grid !important;
   grid-template-columns: repeat(3, 1fr);
   gap: 0.5rem;
   margin: 1.25rem 0;
-}
-
-@media (max-width: 600px) {
-  .post-item .post-gallery {
-    grid-template-columns: repeat(2, 1fr);
-  }
 }
 
 .post-item .post-gallery-item {
@@ -929,6 +913,18 @@ a:hover {
   border-radius: 4px;
   border: none !important;
   background: none !important;
+}
+
+/* Erstes Bild über volle Breite */
+.post-item .post-gallery-item:first-child {
+  grid-column: 1 / -1;
+  aspect-ratio: 16 / 10; /* Optional: etwas breiteres Format für das Hauptbild */
+}
+
+@media (max-width: 600px) {
+  .post-item .post-gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 .post-item .post-gallery-trigger {
