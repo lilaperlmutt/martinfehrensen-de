@@ -32,6 +32,7 @@
   <div class="color-bar"></div>
 
   <div class="container">
+    {{ if not .IsHome }}
     <header class="site-header">
       <div class="inner">
         <h1 class="site-title"><a href="{{ .Site.BaseURL }}">{{ .Site.Title }}</a></h1>
@@ -44,14 +45,15 @@
         </nav>
       </div>
     </header>
+    {{ end }}
 
     {{ if .IsHome }}
     <section class="intro-header">
       <p>
-        Hallo, ich bin <a href="/ueber/">Martin</a>! Journalist, Autor und Herausgeber des 
-        <strong>Social Media Watchblogs</strong>. Du kennst vielleicht meinen 
-        <a href="https://socialmediawatchblog.de/">wöchentlichen Newsletter</a> oder meine Arbeit zu 
-        <em>digitaler Öffentlichkeit &amp; KI</em>.
+        Moin, <a href="/about">Martin</a> hier! Ich bin Journalist, Autor und Herausgeber des 
+        <strong>Social Media Watchblogs</strong> - ein <a href="https://socialmediawatchblog.de/">wöchentlicher Newsletter</a> 
+        über Social Media, Plattformen und KI. Wenn du mich für ein Interview oder als Speaker anfragen möchtest, <a href="https://martinfehrensen.de/speaking/">hier entlang</a>. 
+        Falls du einfach nur lesen willst, was mich so beschäftigt, willkommen auf meinem Blog!
       </p>
     </section>
     {{ end }}
