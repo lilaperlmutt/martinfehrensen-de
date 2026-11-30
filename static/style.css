@@ -560,7 +560,7 @@ a:hover {
 }
 
 .sidebar-label {
-  font-size: 0.65rem;
+  font-size: 0.45rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--text2);
