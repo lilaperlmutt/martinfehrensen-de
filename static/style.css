@@ -955,7 +955,7 @@ a:hover {
   transform: scale(1.03);
 }
 
-/* --- Intro-Header über komplette Fensterbreite --- */
+/* --- Intro-Header über komplette Fensterbreite mit Avatar --- */
 .intro-header {
   width: 100vw;
   position: relative;
@@ -968,11 +968,28 @@ a:hover {
   box-sizing: border-box;
 }
 
-.intro-header p {
-  max-width: 960px;
+.intro-header-inner {
+  max-width: 1050px;
   margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 2.25rem;
+}
+
+.intro-avatar {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center top;
+  flex-shrink: 0;
+  border: 2px solid var(--ui);
+}
+
+.intro-header p {
+  margin: 0;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  font-size: clamp(1.6rem, 3.2vw, 2.35rem);
+  font-size: clamp(1.45rem, 2.8vw, 2.15rem);
   line-height: 1.32;
   font-weight: 300;
   letter-spacing: -0.02em;
@@ -999,4 +1016,17 @@ a:hover {
 
 .intro-header a:hover {
   background-color: color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+@media (max-width: 700px) {
+  .intro-header-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+  }
+
+  .intro-avatar {
+    width: 110px;
+    height: 110px;
+  }
 }
