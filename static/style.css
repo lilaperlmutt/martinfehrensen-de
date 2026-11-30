@@ -954,3 +954,39 @@ a:hover {
 .post-item .post-gallery-trigger:hover img {
   transform: scale(1.03);
 }
+
+/* --- Typografischer Intro-Header --- */
+.intro-header {
+  margin: 1rem 0 3.5rem;
+  max-width: 34rem;
+}
+
+.intro-header p {
+  font-size: clamp(1.5rem, 3vw, 2.15rem);
+  line-height: 1.32;
+  font-weight: 300;
+  letter-spacing: -0.015em;
+  color: #222;
+  margin: 0;
+}
+
+.intro-header strong {
+  font-weight: 800;
+}
+
+.intro-header em {
+  font-style: italic;
+}
+
+.intro-header a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: #ff1e6e; /* Pink-Ton wie im Beispiel, anpassbar an deine Akzentfarbe */
+  text-decoration-thickness: 2.5px;
+  text-underline-offset: 4px;
+  transition: background-color 0.15s ease;
+}
+
+.intro-header a:hover {
+  background-color: rgba(255, 30, 110, 0.1);
+}
