@@ -955,7 +955,6 @@ a:hover {
   transform: scale(1.03);
 }
 
-/* --- Intro-Header über volle Breite --- */
 /* --- Intro-Header über komplette Fensterbreite --- */
 .intro-header {
   width: 100vw;
@@ -965,19 +964,19 @@ a:hover {
   margin-top: 2.5rem;
   margin-bottom: 3.5rem;
   padding: 0 2rem 2.5rem;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  border-bottom: 1px solid var(--ui);
   box-sizing: border-box;
 }
 
 .intro-header p {
-  max-width: 1050px; /* Optional: verhindert auf extrem breiten Monitoren endlos lange Zeilen */
+  max-width: 1050px;
   margin: 0 auto;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   font-size: clamp(1.6rem, 3.2vw, 2.35rem);
   line-height: 1.32;
   font-weight: 300;
   letter-spacing: -0.02em;
-  color: #222;
+  color: var(--text);
 }
 
 .intro-header strong {
@@ -990,13 +989,14 @@ a:hover {
 
 .intro-header a {
   color: inherit;
+  border-bottom: none;
   text-decoration: underline;
-  text-decoration-color: #5b4ce6; /* Passt zum Lila-Quadrat deines smwb-Logos */
+  text-decoration-color: var(--accent);
   text-decoration-thickness: 2.5px;
   text-underline-offset: 5px;
   transition: background-color 0.15s ease;
 }
 
 .intro-header a:hover {
-  background-color: rgba(91, 76, 230, 0.1);
+  background-color: color-mix(in srgb, var(--accent) 18%, transparent);
 }
