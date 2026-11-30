@@ -1,0 +1,54 @@
+{{ $pattern := .Get "match" | default "*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}" }}
+{{ $images := .Page.Resources.Match $pattern }}
+{{ $exclude := .Get "exclude" }}
+
+{{ if $images }}
+  {{ $galleryID := printf "gallery-%s-%d" .Page.File.UniqueID .Ordinal }}
+  <div class="post-gallery" id="{{ $galleryID }}">
+    {{ range $idx, $img := $images }}
+      {{ if not (and $exclude (eq $img.Name $exclude)) }}
+        {{ $thumb := $img.Resize "600x webp q80" }}
+        {{ $full := $img.Resize "1600x webp q85" }}
+        <figure class="post-gallery-item">
+          <button type="button" class="post-gallery-trigger" data-full="{{ $full.RelPermalink }}" data-caption="{{ $img.Title | default "" }}" aria-label="Bild vergrößern">
+            <img src="{{ $thumb.RelPermalink }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" alt="{{ $img.Title | default "" }}" loading="lazy">
+          </button>
+        </figure>
+      {{ end }}
+    {{ end }}
+  </div>
+
+  <dialog class="gallery-lightbox" id="{{ $galleryID }}-dialog">
+    <div class="gallery-lightbox-inner">
+      <button type="button" class="gallery-lightbox-close" aria-label="Schließen">&times;</button>
+      <img src="" alt="" class="gallery-lightbox-img">
+      <p class="gallery-lightbox-caption"></p>
+    </div>
+  </dialog>
+
+  <script>
+    (function() {
+      const gallery = document.getElementById('{{ $galleryID }}');
+      const dialog = document.getElementById('{{ $galleryID }}-dialog');
+      if (!gallery || !dialog) return;
+
+      const dialogImg = dialog.querySelector('.gallery-lightbox-img');
+      const dialogCaption = dialog.querySelector('.gallery-lightbox-caption');
+      const closeBtn = dialog.querySelector('.gallery-lightbox-close');
+
+      gallery.querySelectorAll('.post-gallery-trigger').forEach(btn => {
+        btn.addEventListener('click', () => {
+          dialogImg.src = btn.dataset.full;
+          dialogCaption.textContent = btn.dataset.caption || '';
+          dialogCaption.style.display = btn.dataset.caption ? 'block' : 'none';
+          dialog.showModal();
+        });
+      });
+
+      closeBtn.addEventListener('click', () => dialog.close());
+      dialog.addEventListener('click', (e) => {
+        if (e.target === dialog) dialog.close();
+      });
+    })();
+  </script>
+{{ end }}
