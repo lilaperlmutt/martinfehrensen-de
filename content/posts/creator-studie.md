@@ -1,5 +1,5 @@
 ---
-title: Creator Journalismus im DACH-Raum
+title: "Creator Journalismus im DACH-Raum"
 date: 2026-11-30
 draft: false
 tags: [“Work“]
