@@ -7,8 +7,8 @@
   {{< podcast-booking formspree_id="your_form_id" >}}
 */}}
 
-{{ $slots := .Site.Data.podcast_slots }}
-{{ $formspree_id := .Get "formspree_id" | default .Site.Params.podcastBookingFormspreeId }}
+{{ $slots := .hugo.Data.podcast_slots }}
+{{ $formspree_id := .Get "formspree_id" | default site.Params.podcastBookingFormspreeId }}
 
 <div id="podcast-booking-widget" data-slots='{{ $slots.slots | jsonify }}'>
   <div id="booking-step-1">
@@ -24,7 +24,7 @@
       <input type="hidden" name="slot_label" id="input-slot-label">
       <input type="hidden" name="_subject" id="input-subject">
       <input type="hidden" name="_replyto" id="input-replyto-hidden">
-      <input type="hidden" name="_next" value="{{ .Site.BaseURL }}podcast/danke/">
+      <input type="hidden" name="_next" value="{{ site.BaseURL }}podcast/danke/">
       
       <label for="guest-name">Dein Name</label>
       <input type="text" id="guest-name" name="name" required placeholder="Vorname Nachname">
