@@ -1039,29 +1039,21 @@ a:hover {
 .video-vertical {
   position: relative;
   width: 100%;
-  max-width: 400px; /* Angenehme Größe für Desktop */
-  height: 0;
-  padding-bottom: 177.78%; /* Erzwingt exakt 9:16 (16 / 9 = 1,7778) */
+  max-width: 400px;
+  aspect-ratio: 9 / 16;
   margin: 1.5rem 0;
   border-radius: 6px;
   overflow: hidden;
-  background: #000;
-}
-
-/* Falls max-width greift, bleibt das Verhältnis über aspect-ratio stabil */
-@supports (aspect-ratio: 9 / 16) {
-  .video-vertical {
-    height: auto;
-    padding-bottom: 0;
-    aspect-ratio: 9 / 16;
-  }
+  background: transparent;
+  border: none;
 }
 
 .video-vertical iframe {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100% !important;
-  height: 100% !important;
-  border: 0;
+  inset: -1px;
+  width: calc(100% + 2px) !important;
+  height: calc(100% + 2px) !important;
+  border: 0 !important;
+  outline: none !important;
+  display: block;
 }
