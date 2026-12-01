@@ -40,3 +40,8 @@ enableRobotsTXT = true
 
 [outputs]
   home = ["HTML", "RSS"]
+
+[privacy]
+  [privacy.youtube]
+    disable = false
+    privacyEnhanced = true

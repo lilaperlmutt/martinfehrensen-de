@@ -1034,3 +1034,8 @@ a:hover {
     text-align: center; 
   }
 }
+
+.video-vertical div[style*="position: relative"] {
+  padding-bottom: 177.78% !important; /* 9:16 Hochkant-Verhältnis */
+  max-width: 360px;
+}

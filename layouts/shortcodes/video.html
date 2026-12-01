@@ -1,0 +1,14 @@
+{{ $src := .Get "src" }}
+{{ $video := .Page.Resources.GetMatch $src }}
+{{ $poster := .Get "poster" }}
+{{ $posterRes := "" }}
+{{ if $poster }}
+  {{ $posterRes = .Page.Resources.GetMatch $poster }}
+{{ end }}
+
+{{ if $video }}
+<video class="post-video" controls preload="metadata" playsinline {{ with $posterRes }}poster="{{ .RelPermalink }}"{{ end }}>
+  <source src="{{ $video.RelPermalink }}" type="{{ $video.MediaType.Type }}">
+  Dein Browser unterstützt das Video-Tag nicht.
+</video>
+{{ end }}
