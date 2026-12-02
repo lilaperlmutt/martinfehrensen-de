@@ -6,7 +6,7 @@ tags: [“Work“]
 description: 99 Gedanken zur Entwicklung von Social Media und Journalismus
 reply: true
 ---
-*Der Post wurde im Original am 20.11.2016 auf Medium und meinem damaligen Blog publiziert. Er führte dazu, dass sich weiter über 100 Köpfe aus der Branche gemeldet haben, um mich entweder für einen Job zu begeistern oder für ein Event einzuladen. Es war vermutlich der viralste Post, den ich je geschrieben habe. Ohne diesen Artikel hätte es ironischerweise das Social Media Watchblog in seiner jetzigen Form nie gegeben.*
+*Der Post wurde im Original am 20.11.2016 auf Medium und meinem damaligen Blog publiziert. Er führte dazu, dass sich weit über 100 Köpfe aus der Branche gemeldet haben, um mich entweder für einen Job zu begeistern oder für ein Event einzuladen. Es war vermutlich der viralste Post, den ich je geschrieben habe. Ohne diesen Artikel hätte es ironischerweise das Social Media Watchblog in seiner jetzigen Form nie gegeben.*
 
 1. Der disruptive Wandel der Welt schreitet weiter voran.
 2. Die Medienwelt wird von diesem Wandel weiter überdurchschnittlich stark betroffen sein.
