@@ -1,6 +1,6 @@
 ---
 title: "LinkedIn, be like"
-date: 2026-12-03
+date: 2026-12-02
 draft: false
 tags: [“Work“]
 description: LinkedIn, be like
