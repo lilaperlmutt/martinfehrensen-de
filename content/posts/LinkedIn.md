@@ -6,6 +6,7 @@ tags: [“Work“]
 description: LinkedIn, be like
 reply: true
 bluesky: "https://bsky.app/profile/martinfehrensen.eurosky.social/post/3n3rxdiuj6s2w"
+instagram: "https://www.instagram.com/p/Dgf4G7KCCru/?img_index=1"
 ---
 Ich habe heute Morgen beim Bäcker etwas erlebt, das mir wieder gezeigt hat, was im modernen B2B-Vertrieb wirklich zählt. 🚀
 
@@ -26,7 +27,9 @@ Wir leben in einer VUCA-Welt. KI verändert alles. Aber am Ende des Tages kaufen
 Hier sind 3 Dinge, die mir das Bäcker-Mindset heute für mein Business mitgegeben hat:
 
 1️⃣ **Fokus:** Reduziere dein Angebot auf das Wesentliche. Ein Brötchen. Keine Ablenkung.
+
 2️⃣ **Demut:** Nicht jeder braucht einen Latte Macchiato mit Hafermilch, um zu performen.
+
 3️⃣ **Skalierbarkeit:** Wer ein Brötchen meistert, kann auch eine ganze Bäckerei führen.
 
 Klingt radikal? Vielleicht.
