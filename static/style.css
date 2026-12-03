@@ -3,6 +3,23 @@
    Eigene Farben, abgespeckt auf das Wesentliche
    ============================================= */
 
+/* --- Lokale Fonts (DSGVO-konform) --- */
+@font-face {
+  font-family: 'Switzer';
+  src: url('/fonts/Switzer-Variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Switzer';
+  src: url('/fonts/Switzer-VariableItalic.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
 /* --- CSS Custom Properties --- */
 :root {
   --bg:           #F0F0F0;
@@ -14,8 +31,8 @@
   --footer-bg:    #F0F0F0;
   --footer-text:  #201F25;
   --max-width:    960px;
-  --font-body:  ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Monaco, 'Consolas', 'DejaVu Sans Mono', monospace;
-  --font-title: ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Monaco, 'Consolas', 'DejaVu Sans Mono', monospace;
+  --font-body:    'Switzer', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-title:   'Switzer', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -44,10 +61,12 @@ body {
   margin: 0;
   padding: 0;
   font-family: var(--font-body);
-  font-size: 1.05rem;
-  line-height: 1.65;
+  font-size: 1.1rem;
+  line-height: 1.55;
   color: var(--text);
   background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 /* --- Layout-Container --- */
@@ -671,6 +690,10 @@ a:hover {
 /* --- Antworten-Link --- */
 .post-reply {
   margin-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5em 1.5em;
 }
 
 .post-reply-link {
@@ -683,13 +706,6 @@ a:hover {
 
 .post-reply-link:hover {
   color: var(--accent);
-}
-
-.post-reply {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5em 1.5em;
 }
 
 .post-instagram-link {
@@ -918,7 +934,7 @@ a:hover {
 /* Erstes Bild über volle Breite */
 .post-item .post-gallery-item:first-child {
   grid-column: 1 / -1;
-  aspect-ratio: 16 / 10; /* Optional: etwas breiteres Format für das Hauptbild */
+  aspect-ratio: 16 / 10;
 }
 
 @media (max-width: 600px) {
@@ -988,7 +1004,7 @@ a:hover {
 
 .intro-header p {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: var(--font-body);
   font-size: clamp(1.45rem, 2.8vw, 2.15rem);
   line-height: 1.32;
   font-weight: 300;
