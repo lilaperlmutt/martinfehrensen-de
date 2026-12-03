@@ -64,5 +64,4 @@ ARD, ZDF, Deutsche Welle, Microsoft, re:publica, faktor3, RTL Journalistenschule
 Honorar je nach Format und Aufwand zzgl. Spesen. Ein Angebot kommt in der Regel innerhalb von zwei Werktagen.
 
 **E-Mail:** [kontakt (at) martinfehrensen.de](mailto:kontakt@martinfehrensen.de)   
-**Formular:** [Tally](https://tally.so/r/XxxgJ4)
 
