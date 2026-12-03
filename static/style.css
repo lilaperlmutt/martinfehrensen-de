@@ -61,7 +61,7 @@ body {
   margin: 0;
   padding: 0;
   font-family: var(--font-body);
-  font-size: 1.2rem;
+  font-size: 1.125rem;
   line-height: 1.55;
   color: var(--text);
   background: var(--bg);
@@ -170,11 +170,11 @@ a:hover {
 .post-title-line h1 {
   display: inline;
   font-family: var(--font-title);
-  font-size: 1.45rem;
+  font-size: 1.65rem;
   font-weight: 700;
   margin: 0;
   padding: 0;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.02em;
 }
 
 .post-title-line h2 a,
@@ -191,8 +191,9 @@ a:hover {
 
 .post-date {
   font-size: 0.8rem;
+  color: var(--text2);
   display: block;
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.4rem;
 }
 
 /* --- Post-Body --- */
@@ -201,7 +202,7 @@ a:hover {
 }
 
 .post-body p {
-  margin: 0 0 1rem;
+  margin: 0 0 0.95rem;
 }
 
 /* --- Weiterlesen-Link --- */
@@ -653,7 +654,7 @@ a:hover {
 
   .post-title-line h2,
   .post-title-line h1 {
-    font-size: 1.3rem;
+    font-size: 1.35rem;
   }
 
   .single-post h1 {
@@ -985,11 +986,12 @@ a:hover {
 }
 
 .intro-header-inner {
-  max-width: 1050px;
+  max-width: var(--max-width);
   margin: 0 auto;
+  padding: 0 1.25rem;
   display: flex;
   align-items: center;
-  gap: 2.25rem;
+  gap: 2rem;
 }
 
 .intro-avatar {
@@ -1005,10 +1007,10 @@ a:hover {
 .intro-header p {
   margin: 0;
   font-family: var(--font-body);
-  font-size: clamp(1.45rem, 2.8vw, 2.15rem);
-  line-height: 1.32;
-  font-weight: 300;
-  letter-spacing: -0.02em;
+  font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+  line-height: 1.35;
+  font-weight: 400;
+  letter-spacing: -0.015em;
   color: var(--text);
 }
 
