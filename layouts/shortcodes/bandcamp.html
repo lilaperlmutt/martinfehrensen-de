@@ -4,20 +4,20 @@
 
 {{ $src := "" }}
 {{ if $trackID }}
-  {{ $src = printf "https://bandcamp.com/EmbeddedPlayer/track=%s/size=large/bgcol=ffffff/linkcol=0687f5/tracklist=false/artwork=small/transparent=true/" $trackID }}
+  {{ $src = printf "https://bandcamp.com/EmbeddedPlayer/track=%s/size=large/bgcol=1e1e1e/linkcol=7c6af6/tracklist=false/artwork=small/transparent=true/" $trackID }}
 {{ else if $albumID }}
-  {{ $src = printf "https://bandcamp.com/EmbeddedPlayer/album=%s/size=large/bgcol=ffffff/linkcol=0687f5/tracklist=false/artwork=small/transparent=true/" $albumID }}
+  {{ $src = printf "https://bandcamp.com/EmbeddedPlayer/album=%s/size=large/bgcol=1e1e1e/linkcol=7c6af6/tracklist=false/artwork=small/transparent=true/" $albumID }}
 {{ end }}
 
-<div class="bc-consent-wrapper" style="border: 1px solid #ccc; padding: 1rem; border-radius: 6px; margin: 1.5rem 0; background: #f9f9f9;">
+<div class="bc-consent-wrapper" style="border: 1px solid #3a3a3a; padding: 1.25rem; border-radius: 6px; margin: 1.5rem 0; background: #1e1e1e; color: #d4d4d4;">
   <div class="bc-consent-notice">
-    <p style="margin: 0 0 0.75rem 0; font-size: 0.9rem;">
-      <strong>Externer Inhalt (Bandcamp):</strong> Mit dem Laden des Players („{{ $title }}“) werden Daten (u. a. deine IP-Adresse) an Bandcamp (USA) übertragen. Mehr dazu in der <a href="/datenschutz/">Datenschutzerklärung</a>.
+    <p style="margin: 0 0 0.9rem 0; font-size: 0.9rem; line-height: 1.5; color: #d4d4d4;">
+      <strong style="color: #ffffff;">Externer Inhalt (Bandcamp):</strong> Mit dem Laden des Players („{{ $title }}“) werden Daten (u.&nbsp;a. deine IP-Adresse) an Bandcamp (USA) übertragen. Mehr dazu in der <a href="/datenschutz/" style="color: #a594ff; text-decoration: underline;">Datenschutzerklärung</a>.
     </p>
     <button type="button" 
             data-src="{{ $src }}" 
             onclick="loadBandcamp(this)" 
-            style="padding: 0.4rem 0.9rem; cursor: pointer; border: 1px solid #333; background: #fff; border-radius: 4px;">
+            style="padding: 0.45rem 1rem; cursor: pointer; border: 1px solid #555; background: #2c2c2c; color: #ffffff; border-radius: 4px; font-size: 0.9rem;">
       Player laden
     </button>
   </div>
@@ -32,7 +32,10 @@
       iframe.style.border = '0';
       iframe.style.width = '100%';
       iframe.style.height = '120px';
+      iframe.style.display = 'block';
       iframe.setAttribute('seamless', '');
+      wrapper.style.padding = '0';
+      wrapper.style.overflow = 'hidden';
       wrapper.innerHTML = '';
       wrapper.appendChild(iframe);
     }
