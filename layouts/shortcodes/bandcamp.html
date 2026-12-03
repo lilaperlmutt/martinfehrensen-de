@@ -1,0 +1,40 @@
+{{ $trackID := .Get "track" }}
+{{ $albumID := .Get "album" }}
+{{ $title := .Get "title" | default "Bandcamp-Player" }}
+
+{{ $src := "" }}
+{{ if $trackID }}
+  {{ $src = printf "https://bandcamp.com/EmbeddedPlayer/track=%s/size=large/bgcol=ffffff/linkcol=0687f5/tracklist=false/artwork=small/transparent=true/" $trackID }}
+{{ else if $albumID }}
+  {{ $src = printf "https://bandcamp.com/EmbeddedPlayer/album=%s/size=large/bgcol=ffffff/linkcol=0687f5/tracklist=false/artwork=small/transparent=true/" $albumID }}
+{{ end }}
+
+<div class="bc-consent-wrapper" style="border: 1px solid #ccc; padding: 1rem; border-radius: 6px; margin: 1.5rem 0; background: #f9f9f9;">
+  <div class="bc-consent-notice">
+    <p style="margin: 0 0 0.75rem 0; font-size: 0.9rem;">
+      <strong>Externer Inhalt (Bandcamp):</strong> Mit dem Laden des Players („{{ $title }}“) werden Daten (u. a. deine IP-Adresse) an Bandcamp (USA) übertragen. Mehr dazu in der <a href="/datenschutz/">Datenschutzerklärung</a>.
+    </p>
+    <button type="button" 
+            data-src="{{ $src }}" 
+            onclick="loadBandcamp(this)" 
+            style="padding: 0.4rem 0.9rem; cursor: pointer; border: 1px solid #333; background: #fff; border-radius: 4px;">
+      Player laden
+    </button>
+  </div>
+</div>
+
+<script>
+  if (typeof loadBandcamp !== 'function') {
+    function loadBandcamp(btn) {
+      const wrapper = btn.closest('.bc-consent-wrapper');
+      const iframe = document.createElement('iframe');
+      iframe.src = btn.getAttribute('data-src');
+      iframe.style.border = '0';
+      iframe.style.width = '100%';
+      iframe.style.height = '120px';
+      iframe.setAttribute('seamless', '');
+      wrapper.innerHTML = '';
+      wrapper.appendChild(iframe);
+    }
+  }
+</script>
