@@ -4,20 +4,93 @@
 
 {{ $src := "" }}
 {{ if $trackID }}
-  {{ $src = printf "https://bandcamp.com/EmbeddedPlayer/track=%s/size=large/bgcol=1e1e1e/linkcol=7c6af6/tracklist=false/artwork=small/transparent=true/" $trackID }}
+  {{ $src = printf "https://bandcamp.com/EmbeddedPlayer/track=%s/size=large/bgcol=ffffff/linkcol=7c6af6/tracklist=false/artwork=small/transparent=true/" $trackID }}
 {{ else if $albumID }}
-  {{ $src = printf "https://bandcamp.com/EmbeddedPlayer/album=%s/size=large/bgcol=1e1e1e/linkcol=7c6af6/tracklist=false/artwork=small/transparent=true/" $albumID }}
+  {{ $src = printf "https://bandcamp.com/EmbeddedPlayer/album=%s/size=large/bgcol=ffffff/linkcol=7c6af6/tracklist=false/artwork=small/transparent=true/" $albumID }}
 {{ end }}
 
-<div class="bc-consent-wrapper" style="border: 1px solid #3a3a3a; padding: 1.25rem; border-radius: 6px; margin: 1.5rem 0; background: #1e1e1e; color: #d4d4d4;">
+<style>
+  .bc-consent-wrapper {
+    --bc-bg: #f8f8fa;
+    --bc-border: #dcdce2;
+    --bc-text: #44444a;
+    --bc-strong: #18181b;
+    --bc-link: #6452e6;
+    --bc-btn-bg: #ffffff;
+    --bc-btn-border: #c8c8d0;
+    --bc-btn-text: #18181b;
+
+    border: 1px solid var(--bc-border);
+    padding: 1.25rem;
+    border-radius: 6px;
+    margin: 1.5rem 0;
+    background: var(--bc-bg);
+    color: var(--bc-text);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not(.light):not([data-theme="light"]) .bc-consent-wrapper {
+      --bc-bg: #1e1e1e;
+      --bc-border: #3a3a3a;
+      --bc-text: #d4d4d4;
+      --bc-strong: #ffffff;
+      --bc-link: #a594ff;
+      --bc-btn-bg: #2c2c2c;
+      --bc-btn-border: #555555;
+      --bc-btn-text: #ffffff;
+    }
+  }
+
+  /* Falls dein Theme manuelle Klassen/Attribute für Dark Mode setzt */
+  html.dark .bc-consent-wrapper,
+  body.dark .bc-consent-wrapper,
+  [data-theme="dark"] .bc-consent-wrapper {
+    --bc-bg: #1e1e1e;
+    --bc-border: #3a3a3a;
+    --bc-text: #d4d4d4;
+    --bc-strong: #ffffff;
+    --bc-link: #a594ff;
+    --bc-btn-bg: #2c2c2c;
+    --bc-btn-border: #555555;
+    --bc-btn-text: #ffffff;
+  }
+
+  .bc-consent-notice p {
+    margin: 0 0 0.9rem 0;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: var(--bc-text);
+  }
+
+  .bc-consent-notice strong {
+    color: var(--bc-strong);
+  }
+
+  .bc-consent-notice a {
+    color: var(--bc-link);
+    text-decoration: underline;
+  }
+
+  .bc-consent-btn {
+    padding: 0.45rem 1rem;
+    cursor: pointer;
+    border: 1px solid var(--bc-btn-border);
+    background: var(--bc-btn-bg);
+    color: var(--bc-btn-text);
+    border-radius: 4px;
+    font-size: 0.9rem;
+  }
+</style>
+
+<div class="bc-consent-wrapper">
   <div class="bc-consent-notice">
-    <p style="margin: 0 0 0.9rem 0; font-size: 0.9rem; line-height: 1.5; color: #d4d4d4;">
-      <strong style="color: #ffffff;">Externer Inhalt (Bandcamp):</strong> Mit dem Laden des Players („{{ $title }}“) werden Daten (u.&nbsp;a. deine IP-Adresse) an Bandcamp (USA) übertragen. Mehr dazu in der <a href="/datenschutz/" style="color: #a594ff; text-decoration: underline;">Datenschutzerklärung</a>.
+    <p>
+      <strong>Externer Inhalt (Bandcamp):</strong> Mit dem Laden des Players („{{ $title }}“) werden Daten (u.&nbsp;a. deine IP-Adresse) an Bandcamp (USA) übertragen. Mehr dazu in der <a href="/datenschutz/">Datenschutzerklärung</a>.
     </p>
     <button type="button" 
+            class="bc-consent-btn"
             data-src="{{ $src }}" 
-            onclick="loadBandcamp(this)" 
-            style="padding: 0.45rem 1rem; cursor: pointer; border: 1px solid #555; background: #2c2c2c; color: #ffffff; border-radius: 4px; font-size: 0.9rem;">
+            onclick="loadBandcamp(this)">
       Player laden
     </button>
   </div>
@@ -25,10 +98,25 @@
 
 <script>
   if (typeof loadBandcamp !== 'function') {
+    function isSiteDark() {
+      const html = document.documentElement;
+      const body = document.body;
+      if (html.classList.contains('dark') || body.classList.contains('dark') || html.getAttribute('data-theme') === 'dark') {
+        return true;
+      }
+      if (html.classList.contains('light') || body.classList.contains('light') || html.getAttribute('data-theme') === 'light') {
+        return false;
+      }
+      return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    }
+
     function loadBandcamp(btn) {
       const wrapper = btn.closest('.bc-consent-wrapper');
+      const bgCol = isSiteDark() ? '1e1e1e' : 'ffffff';
+      const src = btn.getAttribute('data-src').replace(/bgcol=[0-9a-fA-F]{6}/, `bgcol=${bgCol}`);
+
       const iframe = document.createElement('iframe');
-      iframe.src = btn.getAttribute('data-src');
+      iframe.src = src;
       iframe.style.border = '0';
       iframe.style.width = '100%';
       iframe.style.height = '120px';
