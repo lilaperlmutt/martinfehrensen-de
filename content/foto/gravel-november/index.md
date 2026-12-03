@@ -1,6 +1,6 @@
 ---
 title: "Gravel"
-date: 2026-12-04
+date: 2026-12-03
 image: "gravel-november.jpg"
 tags: ["Life"]
 noindex: true
