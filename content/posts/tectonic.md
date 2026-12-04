@@ -6,4 +6,4 @@ tags: ["Musik"]
 description: Tectonic Sound: Vol. 2 von Tectonic Recordings
 reply: true
 ---
-{{< bandcamp track="4251445588" title="Tectonic Sound: Vol. 2 von Tectonic Recordings" >}}
+{{< bandcamp album="4251445588" title="Tectonic Sound: Vol. 2" tracklist="true" >}}

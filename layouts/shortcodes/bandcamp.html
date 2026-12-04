@@ -1,12 +1,18 @@
 {{ $trackID := .Get "track" }}
 {{ $albumID := .Get "album" }}
 {{ $title := .Get "title" | default "Bandcamp-Player" }}
+{{ $tracklist := .Get "tracklist" | default "false" }}
 
 {{ $src := "" }}
+{{ $height := "120px" }}
+
 {{ if $trackID }}
   {{ $src = printf "https://bandcamp.com/EmbeddedPlayer/track=%s/size=large/bgcol=ffffff/linkcol=7c6af6/tracklist=false/artwork=small/transparent=true/" $trackID }}
 {{ else if $albumID }}
-  {{ $src = printf "https://bandcamp.com/EmbeddedPlayer/album=%s/size=large/bgcol=ffffff/linkcol=7c6af6/tracklist=false/artwork=small/transparent=true/" $albumID }}
+  {{ if eq $tracklist "true" }}
+    {{ $height = "470px" }}
+  {{ end }}
+  {{ $src = printf "https://bandcamp.com/EmbeddedPlayer/album=%s/size=large/bgcol=ffffff/linkcol=7c6af6/tracklist=%s/artwork=small/transparent=true/" $albumID $tracklist }}
 {{ end }}
 
 <style>
@@ -41,7 +47,6 @@
     }
   }
 
-  /* Falls dein Theme manuelle Klassen/Attribute für Dark Mode setzt */
   html.dark .bc-consent-wrapper,
   body.dark .bc-consent-wrapper,
   [data-theme="dark"] .bc-consent-wrapper {
@@ -89,7 +94,8 @@
     </p>
     <button type="button" 
             class="bc-consent-btn"
-            data-src="{{ $src }}" 
+            data-src="{{ $src }}"
+            data-height="{{ $height }}"
             onclick="loadBandcamp(this)">
       Player laden
     </button>
@@ -119,7 +125,7 @@
       iframe.src = src;
       iframe.style.border = '0';
       iframe.style.width = '100%';
-      iframe.style.height = '120px';
+      iframe.style.height = btn.getAttribute('data-height') || '120px';
       iframe.style.display = 'block';
       iframe.setAttribute('seamless', '');
       wrapper.style.padding = '0';
