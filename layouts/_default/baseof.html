@@ -32,7 +32,6 @@
   <div class="color-bar"></div>
 
   <div class="container">
-    {{ if not .IsHome }}
     <header class="site-header">
       <div class="inner">
         <h1 class="site-title"><a href="{{ .Site.BaseURL }}">{{ .Site.Title }}</a></h1>
@@ -45,20 +44,6 @@
         </nav>
       </div>
     </header>
-    {{ end }}
-
-   {{ if .IsHome }}
-    <section class="intro-header">
-      <div class="intro-header-inner">
-        <img src="/img/mf-kreis.jpg" alt="Martin Fehrensen" class="intro-avatar">
-        <p>
-          Moin, <a href="/about">Martin</a> hier 👋 Ich bin Autor und Herausgeber des 
-          <strong>Social Media Watchblogs</strong> - ein <a href="https://socialmediawatchblog.de/">wöchentlicher Newsletter</a> 
-          über Social Media, Plattformen und KI.
-        </p>
-      </div>
-    </section>
-    {{ end }}
 
     {{ if false }}
       <main>
