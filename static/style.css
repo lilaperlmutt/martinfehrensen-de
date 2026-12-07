@@ -135,14 +135,6 @@ a:hover {
   color: var(--accent);
 }
 
-/* --- Links Highlight --- */
-.post-body a[href^="mailto:"] {
-  background-color: #fef08a;
-  color: #111;
-  padding: 2px 6px;
-  text-decoration: none;
-}
-
 /* --- Post-Liste (Startseite) --- */
 .post-list {
   list-style: none;
